@@ -26,6 +26,8 @@ export type CalculatorInputs = {
   amortizationYears: number
   /** When true, hide dashed (soft / unclear quota) subscriptions from chart and summary. */
   hideSoftQuotaSubscriptions: boolean
+  /** When true, hide legacy Cursor plans that new buyers cannot purchase. */
+  hideLegacyCursorSubscriptions: boolean
   enabledCategories: Record<CostCategory, boolean>
   selectedModelId: string
 }
@@ -309,6 +311,14 @@ export function calculateScenario(inputs: CalculatorInputs): CalculatorResult {
         inputs.hideSoftQuotaSubscriptions &&
         offering.category === 'subscription' &&
         offering.quota.quotaType === 'soft_fair_use'
+      ) {
+        return false
+      }
+      if (
+        inputs.hideLegacyCursorSubscriptions &&
+        offering.category === 'subscription' &&
+        offering.id.startsWith('cursor-') &&
+        offering.id.endsWith('-legacy')
       ) {
         return false
       }

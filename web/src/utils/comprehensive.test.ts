@@ -17,6 +17,7 @@ const baseInputs: CalculatorInputs = {
   amortizationYears: 3,
   selectedModelId: vibeCoderModelsRanked[0].id,
   hideSoftQuotaSubscriptions: false,
+  hideLegacyCursorSubscriptions: false,
   enabledCategories: {
     subscription: true,
     api: true,
@@ -77,10 +78,10 @@ describe('comprehensive recalculation check', () => {
     expect(api1).not.toBe(api2)
 
     // Subscription overage might change
-    const cursor1 = res1.visibleSeries.find(s => s.id === 'cursor-pro')!.selectedPoint.totalCostUsd
-    const cursor2 = res2.visibleSeries.find(s => s.id === 'cursor-pro')!.selectedPoint.totalCostUsd
-    // At 30k lines and 5000 tokens/line, Cursor Pro will definitely hit overage
-    expect(cursor1).not.toBe(cursor2)
+    const copilot1 = res1.visibleSeries.find(s => s.id === 'copilot-pro')!.selectedPoint.totalCostUsd
+    const copilot2 = res2.visibleSeries.find(s => s.id === 'copilot-pro')!.selectedPoint.totalCostUsd
+    // At 30k lines and 5000 tokens/line, Copilot Pro will hit overage
+    expect(copilot1).not.toBe(copilot2)
   })
 
   it('detects changes when electricityUsdPerKwh changes', () => {
@@ -102,16 +103,16 @@ describe('comprehensive recalculation check', () => {
   })
 
   it('detects changes when selectedModelId changes (affects productivity)', () => {
-    const res1 = calculateScenario({ ...baseInputs, selectedModelId: 'claude-opus-4-6' })
-    const res2 = calculateScenario({ ...baseInputs, selectedModelId: 'starcoder2' })
+    const res1 = calculateScenario({ ...baseInputs, selectedModelId: 'gpt-6-3-astra' })
+    const res2 = calculateScenario({ ...baseInputs, selectedModelId: 'qwen-2-5-coder-7b' })
     
     expect(res1.modelProductivityMultiplier).toBe(1.0)
     expect(res2.modelProductivityMultiplier).toBeLessThan(1.0)
     expect(res1.effectiveLinesPerHour).not.toBe(res2.effectiveLinesPerHour)
     
     // Home hardware cost SHOULD change as it takes more time to produce same lines
-    const home1 = res1.visibleSeries.find(s => s.id === 'rtx-3060-12gb')!.selectedPoint.totalCostUsd
-    const home2 = res2.visibleSeries.find(s => s.id === 'rtx-3060-12gb')!.selectedPoint.totalCostUsd
+    const home1 = res1.visibleSeries.find(s => s.id === 'rtx-3090-rig')!.selectedPoint.totalCostUsd
+    const home2 = res2.visibleSeries.find(s => s.id === 'rtx-3090-rig')!.selectedPoint.totalCostUsd
     expect(home1).not.toBe(home2)
     expect(home2).toBeGreaterThan(home1)
   })

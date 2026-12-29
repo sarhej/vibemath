@@ -1,15 +1,15 @@
 # Vibemath
 
-Vibemath is a web-based calculator for AI coding economics.
+Vibemath is a web-based calculator for AI coding economics. Prices as of 29 Dec 2026.
 
 ## Purpose
 
 Help users compare the real monthly cost of AI-assisted software development across:
 
-- coding subscriptions
+- coding subscriptions like Grok Build, Claude, Copilot, ChatGPT, and Devin Desktop
 - direct model APIs
-- self-hosted local hardware
-- rented cloud GPUs
+- self-hosted local hardware (Macs, PC rigs)
+- rented cloud GPUs (RunPod, Lambda, Hyperscalers)
 
 ## Audience
 

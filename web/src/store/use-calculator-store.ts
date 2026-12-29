@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-import { parallelWorkstreamMultipliers, vibeCoderModelsRanked } from '../data/pricing'
+import { DEFAULT_MODEL_ID, parallelWorkstreamMultipliers, vibeCoderModelsRanked } from '../data/pricing'
 import type { CostCategory } from '../data/pricing'
 import type { AppComplexity, CalculatorInputs, OutputMode } from '../utils/calculator'
 
@@ -22,6 +22,7 @@ type CalculatorState = CalculatorInputs & {
   setTokensPerLine: (tokensPerLine: number) => void
   setAmortizationYears: (amortizationYears: number) => void
   setHideSoftQuotaSubscriptions: (hide: boolean) => void
+  setHideLegacyCursorSubscriptions: (hide: boolean) => void
   setLinkWorkHoursToUsage: (link: boolean) => void
   setSelectedModelId: (id: string) => void
   syncTargetToProductivity: () => void
@@ -51,9 +52,10 @@ const defaults: CalculatorInputs = {
   tokensPerLine: 3500,
   amortizationYears: 3,
   hideSoftQuotaSubscriptions: true,
+  hideLegacyCursorSubscriptions: true,
   linkWorkHoursToUsage: true,
   enabledCategories: defaultEnabledCategories,
-  selectedModelId: vibeCoderModelsRanked[0].id,
+  selectedModelId: DEFAULT_MODEL_ID,
 }
 
 type CompactShareState = {
@@ -69,6 +71,7 @@ type CompactShareState = {
   t: number
   o: number
   d: number
+  e?: 0 | 1
   k: 0 | 1
   s: string
   r: string[]
@@ -76,6 +79,7 @@ type CompactShareState = {
 }
 
 function parseNumber(value: string | null, fallback: number) {
+  if (value === null || value === '') return fallback
   const parsed = Number(value)
   return Number.isFinite(parsed) ? parsed : fallback
 }
@@ -94,6 +98,7 @@ function encodeCompactState(state: CalculatorInputs & { agreedModelIds?: string[
     t: state.tokensPerLine,
     o: state.amortizationYears,
     d: state.hideSoftQuotaSubscriptions ? 1 : 0,
+    e: state.hideLegacyCursorSubscriptions ? 1 : 0,
     k: state.linkWorkHoursToUsage ? 1 : 0,
     s: state.selectedModelId,
     r: state.agreedModelIds ?? [],
@@ -146,6 +151,7 @@ export const useCalculatorStore = create<CalculatorState>((set) => ({
   setTokensPerLine: (tokensPerLine) => set({ tokensPerLine }),
   setAmortizationYears: (amortizationYears) => set({ amortizationYears }),
   setHideSoftQuotaSubscriptions: (hideSoftQuotaSubscriptions) => set({ hideSoftQuotaSubscriptions }),
+  setHideLegacyCursorSubscriptions: (hideLegacyCursorSubscriptions) => set({ hideLegacyCursorSubscriptions }),
   setSelectedModelId: (selectedModelId) => set({ selectedModelId }),
   setLinkWorkHoursToUsage: (linkWorkHoursToUsage) =>
     set((state) => {
@@ -213,8 +219,14 @@ export const useCalculatorStore = create<CalculatorState>((set) => ({
           : state.parallelWorkstreams,
       tokensPerLine: compact?.t ?? parseNumber(params.get('tpl'), state.tokensPerLine),
       amortizationYears: compact?.o ?? parseNumber(params.get('amort'), state.amortizationYears),
-      selectedModelId: compact?.s ?? params.get('model') ?? state.selectedModelId,
+      selectedModelId: (() => {
+        const id = compact?.s ?? params.get('model') ?? state.selectedModelId
+        return vibeCoderModelsRanked.some((m) => m.id === id) ? id : defaults.selectedModelId
+      })(),
       hideSoftQuotaSubscriptions: compact ? compact.d === 1 : params.get('dotted') !== '1',
+      hideLegacyCursorSubscriptions: compact
+        ? compact.e !== 0
+        : params.get('legacy') !== '1',
       linkWorkHoursToUsage: compact ? compact.k === 1 : params.get('link') !== '0',
       agreedModelIds: (() => {
         if (compact?.r) return compact.r

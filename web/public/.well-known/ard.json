@@ -1,0 +1,40 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Vibemath",
+    "identifier": "did:web:vibemath.dev"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:vibemath.dev:catalog:mcp",
+      "displayName": "Vibemath catalog MCP",
+      "type": "application/mcp-server-card+json",
+      "url": "https://vibemath.dev/mcp/server-card",
+      "representativeQueries": [
+        "compare AI coding subscription costs",
+        "what is GitHub Copilot Pro credit budget",
+        "vibemath GPU rental prices as of December 2026"
+      ]
+    },
+    {
+      "identifier": "urn:air:vibemath.dev:calculator:a2a",
+      "displayName": "Vibemath calculator agent",
+      "type": "application/json",
+      "url": "https://vibemath.dev/.well-known/agent-card.json",
+      "representativeQueries": [
+        "estimate monthly AI coding cost",
+        "when does a Mac mini beat Copilot"
+      ]
+    },
+    {
+      "identifier": "urn:air:vibemath.dev:catalog:skill",
+      "displayName": "Read the Vibemath catalog",
+      "type": "text/markdown",
+      "url": "https://vibemath.dev/.well-known/agent-skills/vibemath-catalog/SKILL.md",
+      "representativeQueries": [
+        "how do I use Vibemath",
+        "where are Vibemath prices dated"
+      ]
+    }
+  ]
+}

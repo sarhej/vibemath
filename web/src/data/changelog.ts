@@ -18,6 +18,18 @@ export function formatChangelogDate(isoDate: string): string {
 
 export const pricingChangelog: PricingChangelogEntry[] = [
   {
+    date: '2026-12-29',
+    items: [
+      'Catalog refresh: Grok Build Plus/Premium/Super/Ultra, GitHub Copilot Pro/Pro+/Max, Claude Pro/Max/Ultra, ChatGPT Plus/Pro, Devin Desktop Pro/Max, and Antigravity Pro/Ultra. Legacy Cursor plans stay available behind a hide toggle.',
+      'Quota fix: Corrected GitHub Copilot to use included AI credit budgets ($15/$70/$200) at a $2.80/M reference blend, rather than request counts.',
+      'Models: Default to Claude Opus 5.6. Added GPT-6.3 Astra, Gemini 4 Carbon, and Grok 4.7; dropped retired 2025/early-2026 model IDs.',
+      'Discovery: Added agent catalogs, MCP server card, markdown homepage negotiation, and WebMCP tools.',
+      'Hardware: Updated Mac list prices (M5 Pro/Max/Ultra). RTX 5090 rig is $8,500: about $7,000 US street for the card plus a $1,500 dated remainder for the rest of the machine. Used 4090/3090 rigs repriced from late-December street reads.',
+      'Infrastructure: Refreshed AWS, Azure, GCP, RunPod, Lambda, and Vast.ai on-demand rates from public Dec 2026 sources.',
+      'Bugfix: Fixed hydration logic where first-visit defaults were incorrectly overwritten by zeros.',
+    ],
+  },
+  {
     date: '2026-03-25',
     items: [
       'Marketplace: added RunPod H100 PCIe 80GB ($1.99/hr) and RunPod H200 141GB ($3.59/hr) from runpod.io/gpu-pricing.',

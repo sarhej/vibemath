@@ -121,6 +121,7 @@ function App() {
     state.tokensPerLine,
     state.amortizationYears,
     state.hideSoftQuotaSubscriptions,
+    state.hideLegacyCursorSubscriptions,
     state.parallelWorkstreams,
     state.linkWorkHoursToUsage,
     state.selectedModelId,
@@ -147,6 +148,7 @@ function App() {
         tokensPerLine: state.tokensPerLine,
         amortizationYears: state.amortizationYears,
         hideSoftQuotaSubscriptions: state.hideSoftQuotaSubscriptions,
+        hideLegacyCursorSubscriptions: state.hideLegacyCursorSubscriptions,
         enabledCategories: state.enabledCategories,
         selectedModelId: state.selectedModelId,
       }),
@@ -163,6 +165,7 @@ function App() {
       state.tokensPerLine,
       state.amortizationYears,
       state.hideSoftQuotaSubscriptions,
+      state.hideLegacyCursorSubscriptions,
       state.enabledCategories,
       state.linkWorkHoursToUsage,
       state.selectedModelId,
@@ -250,9 +253,14 @@ function App() {
         <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-cyan-500/10 bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.12),_transparent_42%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] p-4 shadow-2xl shadow-cyan-950/30 sm:rounded-[2rem] sm:p-6">
           <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
             <div className="space-y-3 min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">
-                <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                Vibe coder economics
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
+                  Vibe coder economics
+                </div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                  Prices as of 29 Dec 2026
+                </div>
               </div>
               <div>
                 <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -504,6 +512,13 @@ function App() {
                   checked={state.hideSoftQuotaSubscriptions}
                   onCheckedChange={() => state.setHideSoftQuotaSubscriptions(!state.hideSoftQuotaSubscriptions)}
                 />
+                <ToggleRow
+                  label="Hide legacy Cursor plans"
+                  checked={state.hideLegacyCursorSubscriptions}
+                  onCheckedChange={() =>
+                    state.setHideLegacyCursorSubscriptions(!state.hideLegacyCursorSubscriptions)
+                  }
+                />
                 <div className="space-y-2">
                   <ToggleRow
                     label="Subscriptions"
@@ -721,17 +736,16 @@ function App() {
                     </CardHeader>
                     <CardContent className="space-y-3 text-sm leading-6 text-slate-300">
                       <p className="rounded-lg border border-cyan-800/50 bg-cyan-950/20 px-3 py-2 text-cyan-100">
-                        <strong>Using your Cursor dashboard:</strong> Total tokens (Included + On-Demand) ÷ your LOC this month ≈ tokens/line. Set that and your LOC target; the chart shows your real cost vs alternatives.
+                        <strong>Using your dashboard:</strong> Check your monthly tokens used ÷ your LOC this month ≈ tokens/line. Set that and your LOC target; the chart shows your real cost vs alternatives.
                       </p>
-                      <p className="rounded-lg border border-amber-900/30 bg-amber-950/20 px-3 py-2 text-amber-200/80 text-xs italic">
-                        <strong>Note on "Context Arbitrage":</strong> Subscriptions like Cursor and Copilot charge per request (Qty), not per token. For 1M+ token contexts, this is often 10-20x cheaper than raw API billing (e.g. OpenRouter). The chart reflects this massive savings for context-heavy vibe coding.
+                      <p className="rounded-lg border border-slate-800/50 bg-slate-900/20 px-3 py-2 text-xs italic text-slate-400">
+                        <strong>2026 Credit Shift:</strong> Copilot tiers now use included AI credit budgets ($15/$70/$200) with $0.01/credit overage. Grok Build paid plans use weekly usage pools for first-party models.
                       </p>
-                      <p>Cursor uses included monthly on-demand units, then overage units ($1.20/unit) after exhaustion.</p>
-                      <p>Windsurf and Copilot tiers use published credit or request quotas with paid add-ons after exhaustion.</p>
-                      <p>Claude and Antigravity stay dashed because their public limits are soft or rolling-window based.</p>
+                      <p>GitHub Copilot uses included credit budget, then overage after exhaustion. Completions stay unlimited.</p>
+                      <p>Grok Build paid plans include a weekly pool for Grok models; third-party models bill from credit.</p>
+                      <p>Claude, ChatGPT, and Antigravity stay dashed because their limits are soft or rolling-window based.</p>
                       <p>Solid subscription lines now use linear segments. Faint vertical markers show estimated quota exhaustion points.</p>
                       <p>Heavy users can stack multiple coding lanes with diminishing returns instead of a naive linear multiplier.</p>
-                      <p>Break-even callouts show both lines and time using an 8-hour workday assumption.</p>
                     </CardContent>
                   </Card>
                 </div>
