@@ -1,0 +1,32 @@
+{
+  "name": "Vibemath",
+  "description": "AI coding economics calculator for subscriptions, APIs, home hardware, and rented GPUs.",
+  "version": "2026.12.29",
+  "supportedInterfaces": [
+    {
+      "url": "https://vibemath.dev/mcp",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["application/json", "text/markdown"],
+  "skills": [
+    {
+      "id": "catalog",
+      "name": "Read catalog",
+      "description": "Return dated Vibemath subscription, API, hardware, and GPU rows.",
+      "tags": ["pricing", "catalog", "ai-coding"]
+    },
+    {
+      "id": "explain-calculator",
+      "name": "Explain calculator",
+      "description": "Explain Vibemath inputs, quota meters, and the Prices as of date.",
+      "tags": ["calculator", "docs"]
+    }
+  ]
+}

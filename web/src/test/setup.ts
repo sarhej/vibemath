@@ -52,6 +52,7 @@ beforeEach(() => {
     tokensPerLine: 120,
     amortizationYears: 3,
     hideSoftQuotaSubscriptions: true,
+    hideLegacyCursorSubscriptions: true,
     selectedModelId: vibeCoderModelsRanked[0].id,
     agreedModelIds: vibeCoderModelsRanked.map((m) => m.id),
     enabledCategories: {

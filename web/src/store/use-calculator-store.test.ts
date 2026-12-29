@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { buildShareQuery, useCalculatorStore } from './use-calculator-store'
+import { DEFAULT_MODEL_ID } from '../data/pricing'
 
 describe('calculator store', () => {
   it('hydrates from query string', () => {
@@ -54,5 +55,16 @@ describe('calculator store', () => {
     
     state.setActiveHoursPerWeek(40)
     expect(useCalculatorStore.getState().slotHours).toBe(80)
+  })
+
+  it('keeps defaults on empty query string', () => {
+    useCalculatorStore.setState({ targetLines: 500 })
+    useCalculatorStore.getState().hydrateFromUrl('')
+    expect(useCalculatorStore.getState().targetLines).toBe(500)
+  })
+
+  it('handles retired model ID by falling back to default', () => {
+    useCalculatorStore.getState().hydrateFromUrl('?model=retired-model-2025')
+    expect(useCalculatorStore.getState().selectedModelId).toBe(DEFAULT_MODEL_ID)
   })
 })

@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Vibemath catalog MCP",
+    "version": "2026.12.29",
+    "description": "Read-only MCP JSON-RPC endpoint for dated Vibemath catalog defaults."
+  },
+  "servers": [{ "url": "https://vibemath.dev" }],
+  "paths": {
+    "/mcp": {
+      "get": {
+        "summary": "MCP endpoint metadata",
+        "responses": {
+          "200": { "description": "Server name, version, and tool names" }
+        }
+      },
+      "post": {
+        "summary": "MCP JSON-RPC",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": { "type": "string" },
+                  "id": {},
+                  "method": { "type": "string" },
+                  "params": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "JSON-RPC result" }
+        }
+      }
+    },
+    "/mcp/server-card": {
+      "get": {
+        "summary": "MCP Server Card",
+        "responses": {
+          "200": { "description": "SEP-2127 server card" }
+        }
+      }
+    }
+  }
+}

@@ -22,6 +22,7 @@ const baseInputs: CalculatorInputs = {
   tokensPerLine: 120,
   amortizationYears: 3,
   hideSoftQuotaSubscriptions: false,
+  hideLegacyCursorSubscriptions: false,
   selectedModelId: vibeCoderModelsRanked[0].id,
   enabledCategories: {
     subscription: true,
@@ -51,7 +52,7 @@ describe('calculator', () => {
   it('returns visible series and summary cards', () => {
     const result = calculateScenario(baseInputs)
 
-    expect(result.visibleSeries.length).toBeGreaterThan(10)
+    expect(result.visibleSeries.length).toBeGreaterThan(5)
     expect(result.summaryCards).toHaveLength(4)
     expect(result.summaryCards[0]?.title).toBe('Cheapest at current volume')
   })
@@ -88,29 +89,29 @@ describe('calculator', () => {
     expect(result.effectiveLinesPerHour).toBe(1680)
   })
 
-  it('models budget-based subscription overage for cursor tiers', () => {
+  it('models budget-based subscription overage for copilot tiers', () => {
     const result = calculateScenario({
       ...baseInputs,
       targetLines: 50000,
       tokensPerLine: 4000,
     })
-    const cursorPro = result.visibleSeries.find((series) => series.id === 'cursor-pro')
+    const copilotPro = result.visibleSeries.find((series) => series.id === 'copilot-pro')
 
-    expect(cursorPro?.quotaSummary).toContain('on-demand units')
-    expect(cursorPro?.quotaLimitLines).toBeGreaterThan(0)
-    expect(cursorPro?.selectedPoint.totalCostUsd).toBeGreaterThan(20)
+    expect(copilotPro?.quotaSummary).toContain('budget')
+    expect(copilotPro?.quotaLimitLines).toBeGreaterThan(0)
+    expect(copilotPro?.selectedPoint.totalCostUsd).toBeGreaterThan(10)
   })
 
-  it('models request-based quota plans with overage', () => {
+  it('models unit-based quota plans with overage', () => {
     const result = calculateScenario({
       ...baseInputs,
       targetLines: 200000, // Very high to force overage
-      tokensPerLine: 1000,
+      tokensPerLine: 20000,
     })
-    const copilotPro = result.visibleSeries.find((series) => series.id === 'copilot-pro')
+    const cursorLegacy = result.visibleSeries.find((series) => series.id === 'cursor-pro-legacy')
 
-    expect(copilotPro?.quotaSummary).toContain('premium requests')
-    expect(copilotPro?.selectedPoint.totalCostUsd).toBeGreaterThan(10)
+    expect(cursorLegacy?.quotaSummary).toContain('on-demand units')
+    expect(cursorLegacy?.selectedPoint.totalCostUsd).toBeGreaterThan(20)
   })
 
   it('filters out dotted (soft quota) subscriptions when hideSoftQuotaSubscriptions is true', () => {
@@ -122,6 +123,14 @@ describe('calculator', () => {
     const dottedNames = subscriptionSeries.filter((s) => s.lineStyle === 'dashed').map((s) => s.name)
     expect(dottedNames).toHaveLength(0)
     expect(result.visibleSeries.some((s) => s.id === 'claude-pro')).toBe(false)
+  })
+
+  it('hides legacy Cursor plans by default-style flag', () => {
+    const result = calculateScenario({
+      ...baseInputs,
+      hideLegacyCursorSubscriptions: true,
+    })
+    expect(result.visibleSeries.some((s) => s.id === 'cursor-pro-legacy')).toBe(false)
   })
 
   it('filters out disabled categories', () => {
@@ -159,90 +168,80 @@ describe('calculator', () => {
       }
     })
 
-    it('keeps Antigravity Pro at flat $20 for all LOC (soft fair-use)', () => {
+    it('keeps Grok Build Premium at flat $30 for all LOC (soft fair-use)', () => {
       const result = calculateScenario(baseInputs)
-      const ag = result.visibleSeries.find((s) => s.id === 'antigravity-pro')
-      expect(ag).toBeDefined()
-      for (const point of ag!.points) {
-        expect(point.totalCostUsd).toBe(20)
+      const grok = result.visibleSeries.find((s) => s.id === 'grok-build-premium')
+      expect(grok).toBeDefined()
+      for (const point of grok!.points) {
+        expect(point.totalCostUsd).toBe(30)
       }
     })
 
-    it('Cursor Pro is $20 at low LOC, increases after budget exhaustion', () => {
+    it('Copilot Pro is $10 at low LOC, increases after budget exhaustion', () => {
       const result = calculateScenario({
         ...baseInputs,
-        targetLines: 5000,
+        targetLines: 500,
         tokensPerLine: 120,
       })
-      const cursorPro = result.visibleSeries.find((s) => s.id === 'cursor-pro')
-      expect(cursorPro).toBeDefined()
-      const lowPoint = cursorPro!.points.find((p) => p.x <= 5000)
-      expect(lowPoint?.totalCostUsd).toBe(20)
+      const copilotPro = result.visibleSeries.find((s) => s.id === 'copilot-pro')
+      expect(copilotPro).toBeDefined()
+      const lowPoint = copilotPro!.points.find((p) => p.x <= 500)
+      expect(lowPoint?.totalCostUsd).toBe(10)
 
       const highResult = calculateScenario({
         ...baseInputs,
         targetLines: 100000,
-        tokensPerLine: 2000,
+        tokensPerLine: 5000,
       })
-      const cursorProHigh = highResult.visibleSeries.find((s) => s.id === 'cursor-pro')
-      const highPoint = cursorProHigh!.points.find((p) => p.x >= 80000)
-      expect(highPoint?.totalCostUsd).toBeGreaterThan(20)
+      const copilotProHigh = highResult.visibleSeries.find((s) => s.id === 'copilot-pro')
+      const highPoint = copilotProHigh!.points.find((p) => p.x >= 80000)
+      expect(highPoint?.totalCostUsd).toBeGreaterThan(10)
     })
 
-    it('Cursor Pro+ has included units then overage', () => {
+    it('Legacy Cursor Pro has included units then overage', () => {
       const result = calculateScenario({
         ...baseInputs,
         targetLines: 50000,
         tokensPerLine: 10000, // force overage
       })
-      const proPlus = result.visibleSeries.find((s) => s.id === 'cursor-pro-plus')
-      expect(proPlus?.quotaSummary).toContain('on-demand units')
-      expect(proPlus?.quotaLimitLines).toBeGreaterThan(0)
-      expect(proPlus?.selectedPoint.totalCostUsd).toBeGreaterThan(60)
+      const legacy = result.visibleSeries.find((s) => s.id === 'cursor-pro-legacy')
+      expect(legacy?.quotaSummary).toContain('on-demand units')
+      expect(legacy?.quotaLimitLines).toBeGreaterThan(0)
+      expect(legacy?.selectedPoint.totalCostUsd).toBeGreaterThan(20)
     })
 
-    it('Windsurf Pro uses unit-based quota and overage', () => {
+    it('Devin Desktop Pro uses soft fair use', () => {
       const result = calculateScenario({
         ...baseInputs,
         targetLines: 50000,
         tokensPerLine: 2200,
       })
-      const surf = result.visibleSeries.find((s) => s.id === 'windsurf-pro')
-      expect(surf?.quotaSummary).toContain('prompt credits')
-      expect(surf?.selectedPoint.totalCostUsd).toBeGreaterThanOrEqual(15)
-    })
-
-    it('Copilot Pro has 300 premium requests then overage', () => {
-      const result = calculateScenario({
-        ...baseInputs,
-        targetLines: 20000,
-        tokensPerLine: 3000,
-      })
-      const copilot = result.visibleSeries.find((s) => s.id === 'copilot-pro')
-      expect(copilot?.quotaSummary).toContain('300')
+      const devin = result.visibleSeries.find((s) => s.id === 'devin-desktop-pro')
+      expect(devin?.quotaSummary).toContain('soft fair-use')
+      expect(devin?.selectedPoint.totalCostUsd).toBe(20)
     })
   })
 
   describe('API pricing accuracy', () => {
-    it('OpenRouter cost scales with tokens at 2.8 USD per million', () => {
+    it('OpenAI daily cost scales with tokens at 2.8 USD per million', () => {
       const result = calculateScenario({
         ...baseInputs,
         targetLines: 10_000,
         tokensPerLine: 100,
       })
-      const openrouter = result.visibleSeries.find((s) => s.id === 'openrouter-premium')
-      expect(openrouter).toBeDefined()
-      const point = openrouter!.points.find((p) => p.x === 10_000)
+      const api = result.visibleSeries.find((s) => s.id === 'openai-daily')
+      expect(api).toBeDefined()
+      const point = api!.points.find((p) => p.x === 10_000)
       expect(point).toBeDefined()
       const expectedTokens = 10_000 * 100
       const expectedUsd = (expectedTokens / 1_000_000) * 2.8
       expect(point!.totalCostUsd).toBeCloseTo(expectedUsd, 2)
     })
 
-    it('DeepSeek at 0.3 USD per million gives lower cost than OpenAI at same LOC', () => {
+    it('DeepSeek value at 0.39 USD per million gives lower cost than OpenAI daily at same LOC', () => {
       const result = calculateScenario({ ...baseInputs, targetLines: 20000 })
-      const deepseek = result.visibleSeries.find((s) => s.id === 'deepseek')
-      const openai = result.visibleSeries.find((s) => s.id === 'openai-coding')
+      const deepseek = result.visibleSeries.find((s) => s.id === 'deepseek-value')
+      const openai = result.visibleSeries.find((s) => s.id === 'openai-daily')
       expect(deepseek).toBeDefined()
       expect(openai).toBeDefined()
       const sameX = result.chartPoints[result.chartPoints.length - 1]!
@@ -270,8 +269,8 @@ describe('calculator', () => {
       }
       const result3y = calculateScenario({ ...inputs, amortizationYears: 3 })
       const result5y = calculateScenario({ ...inputs, amortizationYears: 5 })
-      const rtx3 = result3y.visibleSeries.find((s) => s.id === 'rtx-3060-12gb')!
-      const rtx5 = result5y.visibleSeries.find((s) => s.id === 'rtx-3060-12gb')!
+      const rtx3 = result3y.visibleSeries.find((s) => s.id === 'rtx-3090-rig')!
+      const rtx5 = result5y.visibleSeries.find((s) => s.id === 'rtx-3090-rig')!
       expect(rtx5.selectedPoint.totalCostUsd).toBeLessThan(rtx3.selectedPoint.totalCostUsd)
     })
   })
@@ -284,12 +283,12 @@ describe('calculator', () => {
         linesPerHour: 700,
         parallelWorkstreams: 1,
       })
-      const runpod = result.visibleSeries.find((s) => s.id === 'runpod-a100')
+      const runpod = result.visibleSeries.find((s) => s.id === 'runpod-h100-pcie')
       expect(runpod).toBeDefined()
       const point = runpod!.points.find((p) => p.x === 7000)
       expect(point).toBeDefined()
       const hoursNeeded = 7000 / 700
-      const expectedCost = 1.39 * hoursNeeded
+      const expectedCost = 2.89 * hoursNeeded
       expect(point!.totalCostUsd).toBeCloseTo(expectedCost, 1)
     })
 
@@ -301,7 +300,7 @@ describe('calculator', () => {
         electricityUsdPerKwh: 0.2,
         linesPerHour: 500,
       })
-      const rtx = result.visibleSeries.find((s) => s.id === 'rtx-3060-12gb')
+      const rtx = result.visibleSeries.find((s) => s.id === 'rtx-3090-rig')
       expect(rtx).toBeDefined()
       const point = rtx!.points.find((p) => p.x === 5000)
       expect(point).toBeDefined()
@@ -317,9 +316,9 @@ describe('calculator', () => {
         tokensPerLine: 3500,
         targetLines: 10_000,
       })
-      const openrouter = result.visibleSeries.find((s) => s.id === 'openrouter-premium')
-      expect(openrouter).toBeDefined()
-      const point = openrouter!.points.find((p) => p.x === 10_000)
+      const api = result.visibleSeries.find((s) => s.id === 'openai-daily')
+      expect(api).toBeDefined()
+      const point = api!.points.find((p) => p.x === 10_000)
       const expectedTokens = 10_000 * 3500
       const expectedUsd = (expectedTokens / 1_000_000) * 2.8
       expect(point!.totalCostUsd).toBeCloseTo(expectedUsd, 0)
@@ -331,10 +330,10 @@ describe('calculator', () => {
         tokensPerLine: 12000,
         targetLines: 25000,
       })
-      const cursorPro = result.visibleSeries.find((s) => s.id === 'cursor-pro')
-      expect(cursorPro?.quotaLimitLines).toBeDefined()
-      expect(cursorPro!.quotaLimitLines!).toBeLessThan(25000)
-      expect(cursorPro!.selectedPoint.totalCostUsd).toBeGreaterThan(20)
+      const copilot = result.visibleSeries.find((s) => s.id === 'copilot-pro')
+      expect(copilot?.quotaLimitLines).toBeDefined()
+      expect(copilot!.quotaLimitLines!).toBeLessThan(25000)
+      expect(copilot!.selectedPoint.totalCostUsd).toBeGreaterThan(10)
     })
   })
 

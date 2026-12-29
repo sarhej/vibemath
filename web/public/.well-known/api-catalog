@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://vibemath.dev/mcp",
+      "service-desc": [
+        {
+          "href": "https://vibemath.dev/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://vibemath.dev/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://vibemath.dev/mcp",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ It helps developers, founders, and engineering leaders compare the real cost of 
 
 Vibemath compares:
 
-- coding subscriptions such as Cursor, Claude, Copilot, Windsurf, and similar plans
+- coding subscriptions such as Grok Build, Claude, Copilot, Devin Desktop, and similar plans
 - direct API usage for strong coding models
 - self-hosted setups like Macs and retail GPU rigs
 - rented GPUs from hyperscalers and GPU marketplaces

@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2280" viewBox="0 0 1600 2280" role="img" aria-labelledby="title desc">
+  <title id="title">Vibemath December 2026 catalog refresh wireframes</title>
+  <desc id="desc">Desktop, mobile, subscription cards, model list, and quota copy for the dated catalog refresh.</desc>
+
+  <rect width="1600" height="2280" fill="#020617"/>
+
+  <text x="48" y="52" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="28" font-weight="700">Vibemath catalog refresh wireframes</text>
+  <text x="48" y="80" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Prices as of 29 Dec 2026. Implementation follows this layout. No new routes.</text>
+
+  <!-- Panel 1: Desktop default -->
+  <rect x="48" y="108" width="1504" height="430" rx="20" fill="#0f172a" stroke="#1e293b"/>
+  <text x="72" y="142" fill="#67e8f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">1. DESKTOP DEFAULT AFTER HYDRATION FIX</text>
+
+  <rect x="72" y="162" width="1456" height="88" rx="16" fill="#020617" stroke="#164e63"/>
+  <rect x="92" y="178" width="168" height="22" rx="11" fill="#083344"/>
+  <text x="104" y="194" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">VIBE CODER ECONOMICS</text>
+  <rect x="272" y="178" width="168" height="22" rx="11" fill="#164e63"/>
+  <text x="284" y="194" fill="#cffafe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">PRICES AS OF 29 DEC 2026</text>
+  <text x="92" y="228" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="26" font-weight="700">AI coding cost calculator</text>
+  <rect x="1288" y="186" width="104" height="36" rx="10" fill="#1e293b"/>
+  <text x="1308" y="209" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Copy URL</text>
+  <rect x="1404" y="186" width="104" height="36" rx="10" fill="#155e75"/>
+  <text x="1420" y="209" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Export PNG</text>
+
+  <rect x="72" y="266" width="470" height="246" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="92" y="294" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Controls</text>
+  <text x="92" y="322" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Lines per month</text>
+  <text x="430" y="322" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">30,000 LOC</text>
+  <rect x="92" y="334" width="430" height="8" rx="4" fill="#1e293b"/>
+  <rect x="92" y="334" width="180" height="8" rx="4" fill="#22d3ee"/>
+  <text x="92" y="368" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Working hours / mo</text>
+  <text x="468" y="368" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">160h</text>
+  <rect x="92" y="380" width="430" height="8" rx="4" fill="#1e293b"/>
+  <rect x="92" y="380" width="210" height="8" rx="4" fill="#22d3ee"/>
+  <text x="92" y="414" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Tokens per net LOC</text>
+  <text x="468" y="414" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">3,500</text>
+  <rect x="92" y="426" width="430" height="8" rx="4" fill="#1e293b"/>
+  <rect x="92" y="426" width="90" height="8" rx="4" fill="#22d3ee"/>
+  <text x="92" y="468" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">First visit must show these defaults, not zeros.</text>
+  <text x="92" y="490" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Hide dotted subscriptions stays on by default.</text>
+
+  <rect x="558" y="266" width="470" height="246" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="578" y="294" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Cost vs output</text>
+  <text x="578" y="316" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Target: 30,000 LOC this month</text>
+  <line x1="590" y1="470" x2="1000" y2="470" stroke="#334155"/>
+  <line x1="590" y1="340" x2="590" y2="470" stroke="#334155"/>
+  <polyline points="590,450 680,430 770,400 860,360 950,338" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <polyline points="590,456 680,448 770,430 860,400 950,372" fill="none" stroke="#67e8f9" stroke-width="2"/>
+  <polyline points="590,462 680,454 770,446 860,438 950,428" fill="none" stroke="#86efac" stroke-width="2"/>
+  <line x1="860" y1="340" x2="860" y2="470" stroke="#67e8f9" stroke-dasharray="4 4"/>
+  <text x="578" y="496" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Solid: Copilot credit plans and APIs. Soft-quota tools stay hidden until toggled.</text>
+
+  <rect x="1044" y="266" width="484" height="246" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="1064" y="294" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Summary cards</text>
+  <rect x="1064" y="314" width="210" height="84" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="1078" y="338" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Cheapest at current volume</text>
+  <text x="1078" y="364" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">Named plan</text>
+  <text x="1078" y="384" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Not $0.00 for 0 LOC</text>
+  <rect x="1290" y="314" width="214" height="84" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="1304" y="338" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Best monthly subscription</text>
+  <text x="1304" y="364" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">Copilot Pro or Max</text>
+  <text x="1304" y="384" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Credit budget, then overage</text>
+  <rect x="1064" y="412" width="210" height="76" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="1078" y="436" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Best home-hosted setup</text>
+  <text x="1078" y="462" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">Updated Mac or rig</text>
+  <rect x="1290" y="412" width="214" height="76" rx="10" fill="#0f172a" stroke="#1e293b"/>
+  <text x="1304" y="436" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Hosted break-even</text>
+  <text x="1304" y="462" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">Uses new API blends</text>
+
+  <!-- Panel 2: Mobile -->
+  <rect x="48" y="560" width="1504" height="360" rx="20" fill="#0f172a" stroke="#1e293b"/>
+  <text x="72" y="594" fill="#67e8f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">2. MOBILE DEFAULT</text>
+
+  <rect x="72" y="616" width="360" height="276" rx="24" fill="#020617" stroke="#164e63"/>
+  <rect x="92" y="636" width="150" height="18" rx="9" fill="#164e63"/>
+  <text x="102" y="649" fill="#cffafe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10">AS OF 29 DEC 2026</text>
+  <text x="92" y="678" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700">AI coding cost calculator</text>
+  <rect x="92" y="694" width="150" height="36" rx="10" fill="#1e293b"/>
+  <text x="118" y="717" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Copy URL</text>
+  <rect x="254" y="694" width="150" height="36" rx="10" fill="#155e75"/>
+  <text x="278" y="717" fill="#ecfeff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Export PNG</text>
+  <text x="92" y="756" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Lines per month</text>
+  <text x="330" y="756" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">30,000</text>
+  <rect x="92" y="768" width="312" height="8" rx="4" fill="#1e293b"/>
+  <rect x="92" y="768" width="130" height="8" rx="4" fill="#22d3ee"/>
+  <text x="92" y="804" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Tokens per net LOC</text>
+  <text x="348" y="804" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">3,500</text>
+  <rect x="92" y="816" width="312" height="8" rx="4" fill="#1e293b"/>
+  <rect x="92" y="816" width="70" height="8" rx="4" fill="#22d3ee"/>
+  <text x="92" y="856" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Stacked controls. 44px tap targets stay.</text>
+
+  <rect x="456" y="616" width="1072" height="276" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="480" y="648" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Mobile notes</text>
+  <text x="480" y="680" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Keep the current single-column stack under the large breakpoint.</text>
+  <text x="480" y="708" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">As-of badge wraps under the product chip, not into the action buttons.</text>
+  <text x="480" y="736" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Chart stays full width. Summary cards become one column.</text>
+  <text x="480" y="764" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Subscription cards stay readable: name, meter, included coverage.</text>
+  <text x="480" y="792" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">No hover-only explanations. Quota notes remain visible body copy.</text>
+  <text x="480" y="836" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Error state: if localStorage profiles fail, keep the current silent fallback.</text>
+  <text x="480" y="860" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Empty profiles copy stays: No saved profiles yet.</text>
+
+  <!-- Panel 3: Subscription cards -->
+  <rect x="48" y="942" width="1504" height="430" rx="20" fill="#0f172a" stroke="#1e293b"/>
+  <text x="72" y="976" fill="#67e8f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">3. SUBSCRIPTION TIERS AND QUOTAS</text>
+  <text x="72" y="1000" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Solid cards use a published monthly budget. Dashed cards stay soft fair use.</text>
+
+  <rect x="72" y="1020" width="350" height="150" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="92" y="1048" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">GitHub Copilot Pro</text>
+  <text x="92" y="1070" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">GitHub Copilot | Pro</text>
+  <rect x="330" y="1036" width="72" height="22" rx="11" fill="#312e81"/>
+  <text x="344" y="1052" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$10/mo</text>
+  <text x="92" y="1100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">$15 included AI credit budget / month</text>
+  <text x="92" y="1124" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Completions unlimited. Chat and agent use credits.</text>
+  <text x="92" y="1148" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Solid line. Overage $0.01 per credit.</text>
+
+  <rect x="438" y="1020" width="350" height="150" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="458" y="1048" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">GitHub Copilot Max</text>
+  <text x="458" y="1070" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">GitHub Copilot | Max</text>
+  <rect x="696" y="1036" width="72" height="22" rx="11" fill="#312e81"/>
+  <text x="708" y="1052" fill="#c4b5fd" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$100/mo</text>
+  <text x="458" y="1100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">$200 included AI credit budget / month</text>
+  <text x="458" y="1124" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">New tier. Same meter as Pro and Pro+.</text>
+  <text x="458" y="1148" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Solid line.</text>
+
+  <rect x="804" y="1020" width="350" height="150" rx="14" fill="#020617" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="824" y="1048" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Grok Build Premium</text>
+  <text x="824" y="1070" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Grok Build | Premium</text>
+  <rect x="1062" y="1036" width="72" height="22" rx="11" fill="#164e63"/>
+  <text x="1076" y="1052" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$30/mo</text>
+  <text x="824" y="1100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Weekly first-party usage pool</text>
+  <text x="824" y="1124" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Third-party models bill at API list.</text>
+  <text x="824" y="1148" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Dashed. Hidden while hide-soft is on.</text>
+
+  <rect x="1170" y="1020" width="358" height="150" rx="14" fill="#020617" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="1190" y="1048" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Claude Ultra</text>
+  <text x="1190" y="1070" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Claude | Ultra</text>
+  <rect x="1436" y="1036" width="72" height="22" rx="11" fill="#134e4a"/>
+  <text x="1448" y="1052" fill="#99f6e4" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$200/mo</text>
+  <text x="1190" y="1100" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Weekly soft limit</text>
+  <text x="1190" y="1124" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Replaces Max 20x naming.</text>
+  <text x="1190" y="1148" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Dashed.</text>
+
+  <rect x="72" y="1188" width="350" height="150" rx="14" fill="#020617" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="92" y="1216" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">ChatGPT Plus</text>
+  <text x="92" y="1238" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">OpenAI | Plus, includes Codex</text>
+  <rect x="330" y="1204" width="72" height="22" rx="11" fill="#1e3a8a"/>
+  <text x="344" y="1220" fill="#bfdbfe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$20/mo</text>
+  <text x="92" y="1268" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">5-hour and weekly limits</text>
+  <text x="92" y="1292" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">New coverage. Dashed.</text>
+
+  <rect x="438" y="1188" width="350" height="150" rx="14" fill="#020617" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="458" y="1216" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Devin Desktop Pro</text>
+  <text x="458" y="1238" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Devin | Pro, formerly Windsurf</text>
+  <rect x="696" y="1204" width="72" height="22" rx="11" fill="#78350f"/>
+  <text x="710" y="1220" fill="#fde68a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$20/mo</text>
+  <text x="458" y="1268" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Daily and weekly quota</text>
+  <text x="458" y="1292" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Overage at API prices. Dashed.</text>
+
+  <rect x="804" y="1188" width="350" height="150" rx="14" fill="#020617" stroke="#334155" stroke-dasharray="6 4"/>
+  <text x="824" y="1216" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Google AI Ultra</text>
+  <text x="824" y="1238" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Antigravity | Ultra from $99.99</text>
+  <rect x="1062" y="1204" width="72" height="22" rx="11" fill="#831843"/>
+  <text x="1072" y="1220" fill="#fbcfe8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$99.99</text>
+  <text x="824" y="1268" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Show $99.99 and $199.99 tiers</text>
+  <text x="824" y="1292" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Drop the old $249.99 Ultra row.</text>
+
+  <rect x="1170" y="1188" width="358" height="150" rx="14" fill="#020617" stroke="#334155"/>
+  <text x="1190" y="1216" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600">Legacy Cursor Pro</text>
+  <text x="1190" y="1238" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Existing subscribers only</text>
+  <rect x="1436" y="1204" width="72" height="22" rx="11" fill="#164e63"/>
+  <text x="1450" y="1220" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">$20/mo</text>
+  <text x="1190" y="1268" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hidden by default</text>
+  <text x="1190" y="1292" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Optional toggle, not a new-buyer plan.</text>
+
+  <!-- Panel 4: Models and copy -->
+  <rect x="48" y="1394" width="1504" height="400" rx="20" fill="#0f172a" stroke="#1e293b"/>
+  <text x="72" y="1428" fill="#67e8f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">4. MODELS, QUOTA COPY, CHANGELOG</text>
+
+  <rect x="72" y="1450" width="720" height="316" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="92" y="1478" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Coding models, best to worst</text>
+  <text x="92" y="1500" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Default active model: Claude Opus 5.6</text>
+  <rect x="92" y="1516" width="680" height="28" rx="8" fill="#083344" stroke="#22d3ee"/>
+  <text x="108" y="1535" fill="#cffafe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">1. GPT-6.3 Astra | 100% | API</text>
+  <rect x="92" y="1550" width="680" height="28" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="108" y="1569" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">2. Claude Opus 5.6 | 100% | API | Active</text>
+  <rect x="92" y="1584" width="680" height="28" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="108" y="1603" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">3. Gemini 4 Carbon | 98% | API</text>
+  <rect x="92" y="1618" width="680" height="28" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="108" y="1637" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">4. Claude Sonnet 5.6 | 96% | API</text>
+  <rect x="92" y="1652" width="680" height="28" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="108" y="1671" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">9. Qwen4-35B-A3B | 86% | local, 48 GB</text>
+  <rect x="92" y="1686" width="680" height="28" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="108" y="1705" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">10. Qwen3.8-27B | 84% | local, 24 GB</text>
+  <text x="92" y="1742" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Drop Code Llama, StarCoder2, Llama 3.2 8B, and Llama 4 70B coding.</text>
+
+  <rect x="812" y="1450" width="716" height="316" rx="14" fill="#020617" stroke="#1e293b"/>
+  <text x="832" y="1478" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="600">Quota-aware subscription logic</text>
+  <rect x="832" y="1496" width="676" height="52" rx="8" fill="#083344"/>
+  <text x="848" y="1518" fill="#cffafe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Copilot now meters chat and agent work in AI credits.</text>
+  <text x="848" y="1536" fill="#a5f3fc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Completions stay unlimited and do not consume credits.</text>
+  <text x="832" y="1576" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Grok Build paid plans use a weekly first-party pool.</text>
+  <text x="832" y="1600" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Claude, ChatGPT, Devin, and Antigravity stay dashed.</text>
+  <text x="832" y="1624" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Remove the old per-request context-arbitrage note.</text>
+  <text x="832" y="1664" fill="#67e8f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">RECENT CHANGES | 29 DEC 2026</text>
+  <text x="832" y="1690" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Fix first-visit defaults. Refresh plans, models, APIs,</text>
+  <text x="832" y="1710" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Mac list prices, and on-demand GPU rates from public sources.</text>
+  <text x="832" y="1742" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Keep the 25 Mar 2026 entry below the new one.</text>
+
+  <!-- Panel 5: Implementation notes -->
+  <rect x="48" y="1816" width="1504" height="416" rx="20" fill="#0f172a" stroke="#1e293b"/>
+  <text x="72" y="1850" fill="#67e8f9" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">5. IMPLEMENTATION NOTES</text>
+  <text x="72" y="1884" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Files</text>
+  <text x="72" y="1910" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">web/src/store/use-calculator-store.ts - parseNumber fallback, retired model IDs</text>
+  <text x="72" y="1934" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">web/src/data/pricing.ts - catalog replacement</text>
+  <text x="72" y="1958" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">web/src/data/changelog.ts - 29 Dec 2026 entry</text>
+  <text x="72" y="1982" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">web/src/App.tsx - as-of badge and quota copy</text>
+  <text x="72" y="2006" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">web/src/utils/calculator.ts - only if a meter needs a small helper</text>
+  <text x="72" y="2030" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Tests, README, index.html, llms.txt</text>
+
+  <text x="820" y="1884" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Acceptance</text>
+  <text x="820" y="1910" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Open / and see 30,000 LOC, 160h, 3,500 tokens.</text>
+  <text x="820" y="1934" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Header shows Prices as of 29 Dec 2026.</text>
+  <text x="820" y="1958" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Copilot cards use AI credits, including Max.</text>
+  <text x="820" y="1982" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Hide-soft on: no Claude, Grok Build, ChatGPT, Devin, Antigravity lines.</text>
+  <text x="820" y="2006" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Share URL still restores a saved scenario.</text>
+  <text x="820" y="2030" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">npm run lint and npm test pass.</text>
+
+  <text x="72" y="2080" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">States to verify</text>
+  <text x="72" y="2106" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Default desktop and mobile. Hide-soft off. Legacy Cursor toggle if approved. Compact share link. Retired model ID in an old URL.</text>
+  <text x="72" y="2140" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Do not start coding until the plan and these wireframes are approved.</text>
+  <text x="72" y="2164" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">Package upgrades are out of scope for this refresh.</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "vibemath-catalog",
+      "type": "skill-md",
+      "description": "Read dated Vibemath catalog prices, defaults, and discovery endpoints.",
+      "url": "https://vibemath.dev/.well-known/agent-skills/vibemath-catalog/SKILL.md",
+      "digest": "sha256:8631dfe627375dce4c92afbd3e992e53da26eedfbe0614264e5c304c9b7a259b"
+    }
+  ]
+}
